@@ -1,13 +1,17 @@
 <?php
 session_start();
-$setted_id="ADMIN";
-$setted_password="GIBANIB@";
- 
-if($_POST['admin_id'] == $setted_id && $_POST['password'] == $setted_password){
-   $_SESSION['admin_logged_in'] = true;
-   header("Location: adminpage.php");
-}else{
-   $_SESSION['error'] = "Неверный ID или пароль.";
-   header("Location: adminlogin.php");
+$adminId = getenv('INFO_ADMIN_ID');
+$adminPassword = getenv('INFO_ADMIN_PASSWORD');
+$id = (string) ($_POST['admin_id'] ?? '');
+$password = (string) ($_POST['password'] ?? '');
+
+if ($adminId && $adminPassword && hash_equals($adminId, $id) && hash_equals($adminPassword, $password)) {
+    session_regenerate_id(true);
+    $_SESSION['admin_logged_in'] = true;
+    header("Location: adminpage.php");
+} else {
+    $_SESSION['error'] = "Invalid ID or password.";
+    header("Location: adminlogin.php");
 }
+exit;
 ?>
